@@ -50,6 +50,34 @@ const VENUES = [
   },
 ];
 
+/** Longer descriptions, so the detail page does not repeat the summary. */
+const DETAILS: Record<string, { uk: string; en: string }> = {
+  "jazz-night": {
+    uk: "Квартет грає стандарти й власні композиції у два сети з антрактом. Вхід у зал за 30 хвилин до початку.",
+    en: "A quartet plays standards and its own pieces in two sets with an interval. Doors open 30 minutes before the start.",
+  },
+  "open-air-concert": {
+    uk: "Сцена у дворі театру, вхід вільний. Беріть пледи: концерт іде за будь-якої погоди, крім зливи.",
+    en: "A stage in the theatre courtyard, free entry. Bring a blanket: the concert goes ahead in any weather except heavy rain.",
+  },
+  "frontend-meetup": {
+    uk: "Три доповіді по 20 хвилин: headless CMS у продакшені, кеш у Next.js, тестування з Playwright. Потім нетворкінг.",
+    en: "Three 20-minute talks: headless CMS in production, caching in Next.js, testing with Playwright. Networking afterwards.",
+  },
+  "headless-cms-workshop": {
+    uk: "Практичний день: контентна модель, права, i18n, preview і деплой у Docker. Потрібен ноутбук з Node 22.",
+    en: "A hands-on day: content model, permissions, i18n, preview and Docker deploy. Bring a laptop with Node 22.",
+  },
+  "modern-art-expo": {
+    uk: "Живопис, графіка та інсталяції дванадцяти молодих авторів. Екскурсії з кураторкою щосуботи о 15:00.",
+    en: "Painting, prints and installations by twelve young artists. Curator tours every Saturday at 15:00.",
+  },
+  "past-festival": {
+    uk: "Фестиваль уже завершився. Подія лишається в базі, щоб перевіряти фільтр майбутніх подій.",
+    en: "The festival is over. It stays in the data to test the upcoming-events filter.",
+  },
+};
+
 const EVENTS = [
   {
     slug: "jazz-night",
@@ -203,13 +231,13 @@ export async function seedDemoData(strapi: Core.Strapi): Promise<void> {
         ...base,
         title: e.uk[0],
         summary: e.uk[1],
-        description: paragraph(e.uk[1] ?? ""),
+        description: paragraph(DETAILS[e.slug]?.uk ?? e.uk[1] ?? ""),
       },
       {
         ...base,
         title: e.en[0],
         summary: e.en[1],
-        description: paragraph(e.en[1] ?? ""),
+        description: paragraph(DETAILS[e.slug]?.en ?? e.en[1] ?? ""),
       },
     );
   }

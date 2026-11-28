@@ -66,15 +66,45 @@ test("event detail has structured data and a venue link", async ({ page }) => {
   await expect(page).toHaveURL(/\/en\/venues\/lviv-opera$/);
 });
 
-test("unknown event slug shows the 404 page and is not indexable", async ({
+test("unknown event slug shows the event 404 and is not indexable", async ({
   page,
   request,
 }) => {
   await page.goto("/uk/events/does-not-exist");
-  await expect(page.getByText("Сторінку не знайдено")).toBeVisible();
+  await expect(
+    page.getByRole("heading", {
+      level: 1,
+      name: "Цієї події немає в каталозі",
+    }),
+  ).toBeVisible();
+  await page.getByRole("link", { name: "Усі події" }).click();
+  await expect(page).toHaveURL(/\/uk\/events$/);
 
   const html = await (await request.get("/uk/events/does-not-exist")).text();
   expect(html).toContain('name="robots" content="noindex"');
+});
+
+test("unknown path inside a locale shows the localized 404", async ({
+  page,
+}) => {
+  await page.goto("/en/no-such-page");
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Page not found" }),
+  ).toBeVisible();
+  await expect(page.getByRole("link", { name: "All venues" })).toBeVisible();
+});
+
+test("a path without a locale is redirected into the default locale", async ({
+  page,
+}) => {
+  await page.goto("/events");
+  await expect(page).toHaveURL(/\/uk\/events$/);
+
+  await page.goto("/xx/whatever");
+  await expect(page).toHaveURL(/\/uk\/xx\/whatever$/);
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Сторінку не знайдено" }),
+  ).toBeVisible();
 });
 
 test("webhook and preview endpoints reject bad secrets", async ({

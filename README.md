@@ -247,6 +247,7 @@ flowchart TB
 - Server Components by default. Filters live in the URL and the form is a plain `GET`, so it works without JavaScript and every result is a shareable link.
 - Data is read through `'use cache'` functions tagged with `cacheTag`; Strapi tells Next which tags are stale.
 - SEO: `generateMetadata` from the CMS `seo` component, `schema.org/Event` JSON-LD, `hreflang` alternates.
+- Errors and missing pages: a localized 404 inside the site layout (a separate one for unknown events), `error.tsx` with `retry()` that re-fetches once the CMS is back, and `global-error.tsx` as the last resort. `proxy.ts` sends paths without a locale (`/events`) to `/uk/...`.
 
 ## Security
 

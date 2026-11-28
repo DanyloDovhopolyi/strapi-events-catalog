@@ -53,6 +53,8 @@ ui/     React components: call model, never api
 - Two Strapi URLs: internal (server, `http://cms:1337` in Docker) and public (browser, media).
 - Draft preview: `draftMode()` + server-only read-only API token. The token never reaches the browser.
 - Check `node_modules/next/dist/docs/` before using caching APIs: they change between versions.
+- Errors: `app/[locale]/error.tsx` (client, `retry()` re-fetches the segment, shows the error digest), `app/global-error.tsx` for failures in the locale layout. 404: `app/[locale]/not-found.tsx`, a more specific `events/[slug]/not-found.tsx`, and `[...rest]` so unknown paths inside a locale get the localized page. `proxy.ts` redirects locale-less paths to the default locale (`dynamicParams` is not available with Cache Components).
+- Client hooks live outside the `@/shared/lib` barrel (`@/shared/lib/use-current-locale`), so server modules that import the barrel never pull in client-only APIs.
 
 ## CMS: layers
 

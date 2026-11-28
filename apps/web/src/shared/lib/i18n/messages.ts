@@ -22,10 +22,19 @@ const uk = {
   "venues.upcoming": "Найближчі події",
   "venues.capacity": "Місткість",
   "venues.noEvents": "Поки немає запланованих подій.",
-  "error.title": "Щось пішло не так",
-  "error.cms": "Не вдалося завантажити дані. Спробуйте пізніше.",
+  "error.title": "Сторінка не завантажилась",
+  "error.cms": "Сервер з подіями не відповів. Спробуйте ще раз за хвилину.",
   "error.retry": "Спробувати ще раз",
+  "error.code": "Код помилки",
   "notFound.title": "Сторінку не знайдено",
+  "notFound.text":
+    "Можливо, посилання застаріло або в адресі помилка. Події та локації на місці:",
+  "notFound.eventTitle": "Цієї події немає в каталозі",
+  "notFound.eventText":
+    "Її могли зняти з публікації або перенести. Подивіться інші найближчі події.",
+  "notFound.toEvents": "Усі події",
+  "notFound.toVenues": "Усі локації",
+  "notFound.home": "На головну",
   "preview.on": "Режим перегляду чернеток",
   "preview.exit": "Вийти",
 } as const;
@@ -54,10 +63,19 @@ const en: Record<MessageKey, string> = {
   "venues.upcoming": "Upcoming events",
   "venues.capacity": "Capacity",
   "venues.noEvents": "No upcoming events yet.",
-  "error.title": "Something went wrong",
-  "error.cms": "Could not load data. Please try again later.",
+  "error.title": "This page did not load",
+  "error.cms": "The events server did not respond. Try again in a minute.",
   "error.retry": "Try again",
+  "error.code": "Error code",
   "notFound.title": "Page not found",
+  "notFound.text":
+    "The link may be outdated or the address mistyped. Events and venues are still here:",
+  "notFound.eventTitle": "This event is not in the catalog",
+  "notFound.eventText":
+    "It may have been unpublished or moved. Have a look at other upcoming events.",
+  "notFound.toEvents": "All events",
+  "notFound.toVenues": "All venues",
+  "notFound.home": "Home",
   "preview.on": "Draft preview mode",
   "preview.exit": "Exit",
 };

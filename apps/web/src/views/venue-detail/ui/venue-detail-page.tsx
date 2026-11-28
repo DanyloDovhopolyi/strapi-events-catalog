@@ -22,18 +22,22 @@ export async function VenueDetailPage({
   return (
     <div className="space-y-8">
       <header className="space-y-2">
-        <h1 className="text-3xl font-semibold">{venue.name}</h1>
+        <h1 className="font-display text-[clamp(1.75rem,1.2rem+2vw,2.5rem)] font-semibold">
+          {venue.name}
+        </h1>
         <p className="text-muted-foreground">
           {venue.address.city}
           {venue.address.street ? `, ${venue.address.street}` : ""}
-          {venue.capacity
-            ? ` · ${t(locale, "venues.capacity")}: ${venue.capacity}`
-            : ""}
         </p>
+        {venue.capacity ? (
+          <p className="text-muted-foreground">
+            {t(locale, "venues.capacity")}: {venue.capacity}
+          </p>
+        ) : null}
       </header>
       {venue.description ? <RichText content={venue.description} /> : null}
       <section className="space-y-4">
-        <h2 className="text-2xl font-semibold">
+        <h2 className="font-display text-2xl font-semibold">
           {t(locale, "venues.upcoming")}
         </h2>
         {events.length === 0 ? (
@@ -41,7 +45,7 @@ export async function VenueDetailPage({
             {t(locale, "venues.noEvents")}
           </p>
         ) : (
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="flex flex-col gap-3">
             {events.map((event) => (
               <li key={event.documentId}>
                 <EventCard event={event} locale={locale} />

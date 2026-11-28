@@ -3,7 +3,7 @@ import Image from "next/image";
 import { cn } from "@/shared/lib/cn";
 
 interface MediaImageProps {
-  src: string | null | undefined;
+  src: string;
   alt: string;
   width?: number | null | undefined;
   height?: number | null | undefined;
@@ -12,7 +12,7 @@ interface MediaImageProps {
   className?: string;
 }
 
-/** Image from Strapi, or a neutral placeholder when the editor did not upload one. */
+/** Image from Strapi. Callers render it only when the editor uploaded one: no grey placeholders. */
 export function MediaImage({
   src,
   alt,
@@ -22,14 +22,6 @@ export function MediaImage({
   sizes,
   className,
 }: MediaImageProps) {
-  if (!src) {
-    return (
-      <div
-        aria-hidden
-        className={cn("bg-gradient-to-br from-muted to-accent", className)}
-      />
-    );
-  }
   return (
     <Image
       src={src}

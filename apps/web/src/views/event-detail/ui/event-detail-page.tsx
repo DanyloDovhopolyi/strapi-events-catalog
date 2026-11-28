@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { getEventBySlug } from "@/entities/event";
+import { DateStub, getEventBySlug } from "@/entities/event";
 import { mediaUrl } from "@/shared/strapi";
 import type { Locale } from "@/shared/config";
 import { formatDateRange, formatPrice, safeHttpUrl } from "@/shared/lib";
@@ -43,54 +43,69 @@ export async function EventDetailPage({
   );
 
   return (
-    <article className="space-y-6">
+    <article className="flex flex-col gap-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       <Link
         href={`/${locale}/events`}
-        className="text-sm text-muted-foreground hover:underline"
+        className="self-start text-sm text-muted-foreground underline-offset-4 hover:underline"
       >
-        ← {t(locale, "events.back")}
+        {t(locale, "events.back")}
       </Link>
-      <MediaImage
-        src={cover}
-        alt={event.cover?.alternativeText ?? ""}
-        width={event.cover?.width}
-        height={event.cover?.height}
-        priority
-        sizes="(min-width: 1024px) 896px, 100vw"
-        className="aspect-[21/9] w-full rounded-lg"
-      />
-      <header className="space-y-2">
-        {event.category ? (
-          <Badge variant="secondary">{event.category.name}</Badge>
-        ) : null}
-        <h1 className="text-3xl font-semibold tracking-tight">{event.title}</h1>
-        <p className="text-muted-foreground">
-          <time dateTime={event.startsAt}>
+
+      <header className="grid items-center gap-6 sm:grid-cols-[auto_1fr]">
+        <div className="rounded-xl border bg-card px-8 py-6">
+          <DateStub iso={event.startsAt} locale={locale} size="hero" />
+        </div>
+        <div className="flex flex-col items-start gap-3">
+          {event.category ? (
+            <Badge variant="secondary">{event.category.name}</Badge>
+          ) : null}
+          <h1 className="font-display text-[clamp(1.75rem,1.2rem+2.5vw,3rem)] leading-[1.1] font-semibold">
+            {event.title}
+          </h1>
+          <p className="text-lg text-muted-foreground">
             {formatDateRange(event.startsAt, event.endsAt, locale)}
-          </time>
-        </p>
-        <p className="font-medium">{price}</p>
-        {ticketUrl ? (
-          <Button asChild>
-            <a href={ticketUrl} rel="noopener noreferrer" target="_blank">
-              {t(locale, "events.tickets")}
-            </a>
-          </Button>
-        ) : null}
+          </p>
+          <p className="font-medium">{price}</p>
+          {ticketUrl ? (
+            <Button asChild size="lg">
+              <a href={ticketUrl} rel="noopener noreferrer" target="_blank">
+                {t(locale, "events.tickets")}
+              </a>
+            </Button>
+          ) : null}
+        </div>
       </header>
-      {event.summary ? <p className="text-lg">{event.summary}</p> : null}
-      {event.description ? <RichText content={event.description} /> : null}
+
+      {cover ? (
+        <MediaImage
+          src={cover}
+          alt={event.cover?.alternativeText ?? ""}
+          width={event.cover?.width}
+          height={event.cover?.height}
+          priority
+          sizes="(min-width: 1152px) 1088px, 100vw"
+          className="aspect-[21/9] w-full rounded-xl"
+        />
+      ) : null}
+
+      <div className="flex max-w-[65ch] flex-col gap-4">
+        {event.summary ? <p className="text-lg">{event.summary}</p> : null}
+        {event.description ? <RichText content={event.description} /> : null}
+      </div>
+
       {event.venue ? (
-        <section className="space-y-2">
-          <h2 className="text-xl font-semibold">{t(locale, "events.venue")}</h2>
+        <section className="flex flex-col gap-3">
+          <h2 className="font-display text-xl font-semibold">
+            {t(locale, "events.venue")}
+          </h2>
           <p>
             <Link
               href={`/${locale}/venues/${event.venue.slug}`}
-              className="underline"
+              className="underline underline-offset-4"
             >
               {event.venue.name}
             </Link>
@@ -106,7 +121,7 @@ export async function EventDetailPage({
               loading="lazy"
               sandbox="allow-scripts"
               referrerPolicy="no-referrer"
-              className="h-72 w-full rounded-lg border"
+              className="h-72 w-full rounded-xl border"
             />
           ) : null}
         </section>

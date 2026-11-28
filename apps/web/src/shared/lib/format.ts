@@ -33,3 +33,26 @@ export function formatPrice(
     maximumFractionDigits: 0,
   }).format(price);
 }
+
+export interface DateParts {
+  day: string;
+  month: string;
+  weekday: string;
+}
+
+/** Pieces for the date stub on event rows. Kyiv time, like every other date on the site. */
+export function formatDateParts(iso: string, locale: Locale): DateParts {
+  const parts = new Intl.DateTimeFormat(INTL_LOCALE[locale], {
+    day: "numeric",
+    month: "short",
+    weekday: "short",
+    timeZone: TIME_ZONE,
+  }).formatToParts(new Date(iso));
+  const pick = (type: Intl.DateTimeFormatPartTypes) =>
+    parts.find((p) => p.type === type)?.value ?? "";
+  return {
+    day: pick("day"),
+    month: pick("month").replace(/\.$/, ""),
+    weekday: pick("weekday"),
+  };
+}

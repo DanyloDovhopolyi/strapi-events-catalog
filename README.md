@@ -86,6 +86,7 @@ pnpm dev:web                 # http://localhost:3000
 - **GraphQL** with `depthLimit` / `amountLimit`; sandbox and introspection off in production.
 - **Frontend:** FSD enforced by Steiger and lint rules, Zod parsing at the network boundary, filters in the URL (a plain GET form, works without JS), JSON-LD `schema.org/Event`, `generateMetadata`, `next/image`, the build does not need a running CMS.
 - **Security (OWASP):** secrets compared in constant time, allow-listed revalidate tags, open-redirect-safe preview path, `http(s)`-only ticket links, escaped JSON-LD, CSP `frame-ancestors`, non-root containers, SVG uploads denied.
+- **Design:** ticket-stub agenda rows, light and dark theme from the system setting, Cyrillic display type, category colours from the CMS (see ADR 0005).
 - **Quality:** TDD on pure domain code, MSW integration tests, Playwright e2e, CI with a full Docker stack, smoke test and e2e.
 
 ## Known limits

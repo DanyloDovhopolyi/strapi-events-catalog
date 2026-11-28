@@ -1,8 +1,13 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["typescript", "import", "unicorn", "oxc"],
-  "options": { "typeAware": true },
-  "categories": { "correctness": "error", "suspicious": "warn" },
+  "options": {
+    "typeAware": true
+  },
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn"
+  },
   "rules": {
     "typescript/switch-exhaustiveness-check": "error",
     "typescript/consistent-type-imports": "error",
@@ -29,6 +34,7 @@
     "import/no-cycle": "error",
     "import/no-duplicates": "error",
     "import/first": "error",
+    "import/no-unassigned-import": "off",
     "no-restricted-imports": [
       "error",
       {
@@ -42,6 +48,17 @@
     ]
   },
   "overrides": [
+    {
+      "files": ["apps/web/**/*.{ts,tsx}"],
+      "plugins": ["react", "nextjs", "jsx-a11y"],
+      "rules": {
+        "react/rules-of-hooks": "error",
+        "react/exhaustive-deps": "error",
+        "react/jsx-key": "error",
+        "nextjs/no-img-element": "error",
+        "nextjs/no-html-link-for-pages": "error"
+      }
+    },
     {
       "files": ["apps/web/src/**/model/**/*.{ts,tsx}"],
       "rules": {

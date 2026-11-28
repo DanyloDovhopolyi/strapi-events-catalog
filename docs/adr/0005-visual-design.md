@@ -2,7 +2,7 @@
 
 **Status:** accepted
 
-Made with the `frontend-design` skill (design plan, then a review against generic defaults), `modern-web-guidance` (dark mode, typography, accordion) and `vercel-react-best-practices`.
+Process: a short design plan (palette, type, layout) reviewed against generic defaults before any code; then Chrome's modern web guidance for dark mode, typography and accordions, and Vercel's React performance rules.
 
 ## Direction
 

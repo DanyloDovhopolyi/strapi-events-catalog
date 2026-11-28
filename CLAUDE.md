@@ -2,7 +2,7 @@
 
 # Strapi Events Catalog
 
-Portfolio project. Goal: show headless-CMS skills (Strapi 5 content modelling, custom logic, roles, i18n, D&P, preview/revalidate, Docker, CI) with production-grade code. Full brief: `PROJECT_BRIEF.md`.
+Portfolio project. Goal: show headless-CMS skills (Strapi 5 content modelling, custom logic, roles, i18n, D&P, preview/revalidate, Docker, CI) with production-grade code.
 
 ## Stack
 

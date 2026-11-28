@@ -1,3 +1,5 @@
+import { fileURLToPath } from "node:url";
+
 import type { NextConfig } from "next";
 
 const strapi = new URL(
@@ -6,6 +8,8 @@ const strapi = new URL(
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  // Monorepo: trace dependencies from the repository root so the standalone bundle is complete.
+  outputFileTracingRoot: fileURLToPath(new URL("../..", import.meta.url)),
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

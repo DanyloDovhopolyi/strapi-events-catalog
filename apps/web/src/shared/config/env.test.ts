@@ -14,6 +14,12 @@ describe("parseEnv", () => {
     expect(parseEnv(valid).STRAPI_URL).toBe("http://cms:1337");
   });
 
+  it("treats an empty API token as not set", () => {
+    expect(
+      parseEnv({ ...valid, STRAPI_API_TOKEN: "" }).STRAPI_API_TOKEN,
+    ).toBeUndefined();
+  });
+
   it("rejects short secrets", () => {
     expect(() => parseEnv({ ...valid, REVALIDATE_SECRET: "short" })).toThrow();
   });

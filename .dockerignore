@@ -1,0 +1,13 @@
+.git
+.github
+.claude
+.husky
+**/node_modules
+**/.next
+**/dist
+**/.strapi
+**/.tmp
+**/coverage
+**/.env
+**/.env.local
+docs

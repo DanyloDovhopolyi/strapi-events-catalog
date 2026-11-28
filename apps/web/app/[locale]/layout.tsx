@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Onest, Unbounded } from "next/font/google";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
@@ -9,16 +8,8 @@ import { t } from "@/shared/lib/i18n";
 import { Header } from "@/widgets/header";
 import { PreviewBanner } from "@/widgets/preview-banner";
 
+import { onest, unbounded } from "../fonts";
 import "../globals.css";
-
-const onest = Onest({
-  subsets: ["latin", "cyrillic"],
-  variable: "--font-onest",
-});
-const unbounded = Unbounded({
-  subsets: ["latin", "cyrillic"],
-  variable: "--font-unbounded",
-});
 
 // Tells the browser both themes are supported before CSS loads (avoids a white flash in dark mode).
 export const viewport: Viewport = { colorScheme: "light dark" };

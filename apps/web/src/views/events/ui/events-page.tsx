@@ -43,9 +43,12 @@ export async function EventsPage({
         cities={cities}
       />
       {events.length === 0 ? (
-        <p className="py-12 text-center text-muted-foreground">
-          {t(locale, "events.empty")}
-        </p>
+        <div className="flex flex-col items-start gap-4 rounded-xl border border-dashed p-8">
+          <p className="text-muted-foreground">{t(locale, "events.empty")}</p>
+          <Button asChild variant="outline">
+            <Link href={base}>{t(locale, "events.reset")}</Link>
+          </Button>
+        </div>
       ) : (
         <ul className="flex flex-col gap-3">
           {events.map((event) => (

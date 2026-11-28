@@ -52,9 +52,6 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  async redirects() {
-    return [{ source: "/", destination: "/uk", permanent: false }];
-  },
 };
 
 export default nextConfig;

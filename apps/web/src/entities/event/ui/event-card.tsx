@@ -2,53 +2,66 @@ import Link from "next/link";
 
 import { mediaUrl } from "@/shared/strapi";
 import type { Locale } from "@/shared/config";
-import { formatDateTime, formatPrice } from "@/shared/lib/format";
+import { cn, formatPrice, safeHexColor } from "@/shared/lib";
 import { t } from "@/shared/lib/i18n";
-import { Badge } from "@/shared/ui/badge";
-import { Card, CardContent } from "@/shared/ui/card";
 import { MediaImage } from "@/shared/ui/media-image";
 
 import type { Event } from "../model/schema";
 
+import { DateStub } from "./date-stub";
+
+/** One row of the agenda: a ticket stub with the date on the left and a dashed perforation. */
 export function EventCard({ event, locale }: { event: Event; locale: Locale }) {
-  const price = event.isFree
+  const isFree = event.isFree;
+  const price = isFree
     ? t(locale, "events.free")
     : formatPrice(event.price, locale);
+  const stripe = safeHexColor(event.category?.color);
+  const place = [event.venue?.name, event.venue?.address?.city]
+    .filter(Boolean)
+    .join(", ");
+
   return (
-    <Card className="overflow-hidden py-0 transition-shadow hover:shadow-md">
-      <Link
-        href={`/${locale}/events/${event.slug}`}
-        className="flex h-full flex-col focus-visible:outline-2 focus-visible:outline-offset-2"
-      >
-        <MediaImage
-          src={event.cover ? mediaUrl(event.cover.url) : null}
-          alt={event.cover?.alternativeText ?? ""}
-          width={event.cover?.width}
-          height={event.cover?.height}
-          className="aspect-video w-full"
-        />
-        <CardContent className="flex flex-1 flex-col gap-2 p-4">
+    <Link
+      href={`/${locale}/events/${event.slug}`}
+      style={stripe ? { borderInlineStartColor: stripe } : undefined}
+      className="group grid grid-cols-[4.75rem_1fr] items-stretch rounded-xl border border-s-[6px] bg-card transition-colors hover:border-primary sm:grid-cols-[6rem_1fr_auto]"
+    >
+      <div className="flex items-center justify-center px-2 py-4">
+        <DateStub iso={event.startsAt} locale={locale} />
+      </div>
+      <div className="stub-perforation flex min-w-0 flex-col justify-center gap-1 px-4 py-4">
+        <h3 className="font-display text-base leading-snug font-medium sm:text-lg">
+          {event.title}
+        </h3>
+        {place ? (
+          <p className="text-sm text-muted-foreground">{place}</p>
+        ) : null}
+        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
           {event.category ? (
-            <Badge variant="secondary" className="self-start">
-              {event.category.name}
-            </Badge>
+            <span className="text-muted-foreground">{event.category.name}</span>
           ) : null}
-          <h3 className="text-lg leading-snug font-semibold">{event.title}</h3>
-          <time
-            dateTime={event.startsAt}
-            className="text-sm text-muted-foreground"
+          <span
+            className={cn(
+              "font-medium",
+              isFree &&
+                "rounded-full bg-primary px-2.5 py-0.5 text-primary-foreground",
+            )}
           >
-            {formatDateTime(event.startsAt, locale)}
-          </time>
-          {event.venue ? (
-            <p className="text-sm text-muted-foreground">
-              {event.venue.name}
-              {event.venue.address ? `, ${event.venue.address.city}` : ""}
-            </p>
-          ) : null}
-          <p className="mt-auto pt-2 text-sm font-medium">{price}</p>
-        </CardContent>
-      </Link>
-    </Card>
+            {price}
+          </span>
+        </p>
+      </div>
+      {event.cover ? (
+        <MediaImage
+          src={mediaUrl(event.cover.url)}
+          alt={event.cover.alternativeText ?? ""}
+          width={event.cover.width}
+          height={event.cover.height}
+          sizes="144px"
+          className="hidden size-full w-36 rounded-e-[0.6rem] sm:block"
+        />
+      ) : null}
+    </Link>
   );
 }

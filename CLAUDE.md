@@ -17,8 +17,8 @@ Read `docs/ARCHITECTURE.md` before writing or changing any code. Decisions with 
 ## Skills and docs
 
 - Library/framework/CLI questions (Strapi, Next.js, shadcn, Tailwind...): fetch current docs via Context7 first.
-- UI and visual design: `frontend-design` plugin. HTML/CSS/client JS: `modern-web-guidance` first.
-- React/Next.js performance: `vercel-react-best-practices` (`.claude/skills`).
+- UI and visual design: the `frontend-design:frontend-design` skill first (plan, review against defaults, then build). HTML/CSS/client JS: `modern-web-guidance:modern-web-guidance` first. If a skill is not listed for this project, read its SKILL.md from `~/.claude/plugins/cache` and follow it.
+- React/Next.js performance: read the rules in `.claude/skills/vercel-react-best-practices` before writing components or data fetching.
 - A UI step is not done until it was viewed in a browser (Claude in Chrome or Playwright MCP): layout, responsive, console errors.
 
 ## Roadmap

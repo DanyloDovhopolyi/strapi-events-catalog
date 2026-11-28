@@ -15,12 +15,13 @@ export async function HomePage({
   await connection();
   const homepage = await getHomepage(locale, draft);
   return (
-    <div className="space-y-12">
+    <div className="space-y-14">
       {homepage.blocks.map((block, index) => (
         <BlockRenderer
           key={`${block.__component}-${index}`}
           block={block}
           locale={locale}
+          index={index}
         />
       ))}
     </div>

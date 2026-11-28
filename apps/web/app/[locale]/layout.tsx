@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
-import { Geist_Mono, Inter } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Onest, Unbounded } from "next/font/google";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
@@ -11,14 +11,17 @@ import { PreviewBanner } from "@/widgets/preview-banner";
 
 import "../globals.css";
 
-const inter = Inter({
+const onest = Onest({
   subsets: ["latin", "cyrillic"],
-  variable: "--font-sans",
+  variable: "--font-onest",
 });
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const unbounded = Unbounded({
+  subsets: ["latin", "cyrillic"],
+  variable: "--font-unbounded",
 });
+
+// Tells the browser both themes are supported before CSS loads (avoids a white flash in dark mode).
+export const viewport: Viewport = { colorScheme: "light dark" };
 
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
@@ -50,12 +53,7 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
-      className={cn(
-        "h-full antialiased",
-        inter.variable,
-        geistMono.variable,
-        "font-sans",
-      )}
+      className={cn("h-full antialiased", onest.variable, unbounded.variable)}
     >
       <body className="flex min-h-full flex-col">
         <Suspense>

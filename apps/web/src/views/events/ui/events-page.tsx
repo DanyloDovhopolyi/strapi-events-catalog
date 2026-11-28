@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { listCategories } from "@/entities/category";
-import { EVENTS_PAGE_SIZE, EventCard, listEvents } from "@/entities/event";
+import { EventCard, listEvents } from "@/entities/event";
 import { listVenues } from "@/entities/venue";
 import {
   EventFilters,
@@ -33,7 +33,9 @@ export async function EventsPage({
 
   return (
     <div className="space-y-6">
-      <h1 className="text-3xl font-semibold">{t(locale, "events.title")}</h1>
+      <h1 className="font-display text-[clamp(1.75rem,1.2rem+2vw,2.5rem)] font-semibold">
+        {t(locale, "events.title")}
+      </h1>
       <EventFilters
         locale={locale}
         values={filters}
@@ -45,7 +47,7 @@ export async function EventsPage({
           {t(locale, "events.empty")}
         </p>
       ) : (
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="flex flex-col gap-3">
           {events.map((event) => (
             <li key={event.documentId}>
               <EventCard event={event} locale={locale} />
@@ -70,8 +72,7 @@ export async function EventsPage({
             <span />
           )}
           <span className="text-sm text-muted-foreground">
-            {pagination.page} / {pagination.pageCount} · {pagination.total} (≤
-            {EVENTS_PAGE_SIZE})
+            {pagination.page} / {pagination.pageCount}
           </span>
           {filters.page < pagination.pageCount ? (
             <Button asChild variant="outline">

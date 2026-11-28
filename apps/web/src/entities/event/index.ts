@@ -6,4 +6,5 @@ export {
   type EventFilters,
 } from "./model/query";
 export { eventSchema, type Event } from "./model/schema";
+export { DateStub } from "./ui/date-stub";
 export { EventCard } from "./ui/event-card";

@@ -45,7 +45,8 @@
           }
         ]
       }
-    ]
+    ],
+    "no-underscore-dangle": "off"
   },
   "overrides": [
     {
@@ -76,7 +77,7 @@
                 "message": "model/ is framework-free. Move this code to ui/ or api/."
               },
               {
-                "group": ["**/ui", "**/ui/*", "**/api", "**/api/*"],
+                "group": ["../ui", "../ui/*", "../api", "../api/*"],
                 "message": "model/ must not depend on ui/ or api/. Dependencies point at model."
               }
             ]

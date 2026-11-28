@@ -1,1 +1,2 @@
-export { getEnv, parseEnv, type Env } from "./env";
+// Client-safe exports only. Server code imports env from "@/shared/config/server".
+export { DEFAULT_LOCALE, isLocale, LOCALES, type Locale } from "./locales";

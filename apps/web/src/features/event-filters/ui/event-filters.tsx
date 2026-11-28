@@ -73,13 +73,13 @@ export function EventFilters({
             ))}
           </select>
         </label>
-        <label className="flex items-center gap-2 text-sm">
+        <label className="flex h-9 cursor-pointer items-center gap-2.5 text-sm">
           <input
             type="checkbox"
             name="free"
             value="1"
             defaultChecked={values.free === true}
-            className="size-4"
+            className="checkbox"
           />
           {t(locale, "events.freeOnly")}
         </label>

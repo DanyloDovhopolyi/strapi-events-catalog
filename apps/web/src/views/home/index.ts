@@ -1,1 +1,1 @@
-export { HomePage } from "./ui/home-page";
+export { getHomeSeo, HomePage } from "./ui/home-page";

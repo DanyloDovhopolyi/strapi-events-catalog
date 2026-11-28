@@ -8,7 +8,7 @@
     "incremental": true,
     "verbatimModuleSyntax": false,
     "plugins": [{ "name": "next" }],
-    "paths": { "@/*": ["./src/*"] }
+    "paths": { "@/*": ["./src/*"], "@test/*": ["./test/*"] }
   },
   "include": [
     "next-env.d.ts",

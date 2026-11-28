@@ -1,3 +1,5 @@
+# Local demo stack: `docker compose up --build`.
+# Secrets below are DEMO-ONLY defaults. Override every one of them (env or .env) for anything public.
 services:
   db:
     image: postgres:16
@@ -16,5 +18,84 @@ services:
       timeout: 3s
       retries: 10
 
+  cms:
+    build:
+      context: .
+      dockerfile: apps/cms/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      HOST: 0.0.0.0
+      PORT: 1337
+      APP_KEYS: ${APP_KEYS:-demo-key-1,demo-key-2,demo-key-3,demo-key-4}
+      API_TOKEN_SALT: ${API_TOKEN_SALT:-demo-api-token-salt}
+      ADMIN_JWT_SECRET: ${ADMIN_JWT_SECRET:-demo-admin-jwt-secret}
+      TRANSFER_TOKEN_SALT: ${TRANSFER_TOKEN_SALT:-demo-transfer-salt}
+      JWT_SECRET: ${JWT_SECRET:-demo-jwt-secret}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY:-demo-encryption-key}
+      DATABASE_CLIENT: postgres
+      DATABASE_HOST: db
+      DATABASE_PORT: 5432
+      DATABASE_NAME: ${DATABASE_NAME:-events}
+      DATABASE_USERNAME: ${DATABASE_USERNAME:-events}
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD:-events}
+      CORS_ORIGINS: http://localhost:3000
+      WEB_URL: http://web:3000
+      PUBLIC_WEB_URL: http://localhost:3000
+      REVALIDATE_SECRET: ${REVALIDATE_SECRET:-demo-revalidate-secret-1234}
+      PREVIEW_SECRET: ${PREVIEW_SECRET:-demo-preview-secret-123456}
+      SEED_DEMO_DATA: ${SEED_DEMO_DATA:-true}
+      STRAPI_TELEMETRY_DISABLED: "true"
+    ports:
+      - "1337:1337"
+    volumes:
+      - uploads:/app/public/uploads
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://localhost:1337/_health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        NEXT_PUBLIC_STRAPI_URL: http://localhost:1337
+    restart: unless-stopped
+    depends_on:
+      cms:
+        condition: service_healthy
+    environment:
+      STRAPI_URL: http://cms:1337
+      NEXT_PUBLIC_STRAPI_URL: http://localhost:1337
+      STRAPI_API_TOKEN: ${STRAPI_API_TOKEN:-}
+      REVALIDATE_SECRET: ${REVALIDATE_SECRET:-demo-revalidate-secret-1234}
+      PREVIEW_SECRET: ${PREVIEW_SECRET:-demo-preview-secret-123456}
+    ports:
+      - "3000:3000"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://localhost:3000/uk').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+      start_period: 10s
+
 volumes:
   db-data:
+  uploads:

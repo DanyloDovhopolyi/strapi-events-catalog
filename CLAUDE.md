@@ -6,7 +6,7 @@ Portfolio project. Goal: show headless-CMS skills (Strapi 5 content modelling, c
 
 ## Stack
 
-- Monorepo (pnpm workspaces): `apps/cms` (Strapi 5, TS, PostgreSQL), `apps/web` (Next.js App Router, TS, Tailwind 4, shadcn/ui `new-york`)
+- Monorepo (pnpm workspaces): `apps/cms` (Strapi 5, TS, PostgreSQL), `apps/web` (Next.js App Router, TS, Tailwind 4, shadcn/ui `radix-vega` (see ADR 0002))
 - Zod at every boundary; Vitest (+ Testing Library + MSW); Playwright for e2e
 - oxlint (+ type-aware) + ESLint only for what oxlint lacks; Prettier; Steiger for FSD
 

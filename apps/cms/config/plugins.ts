@@ -34,6 +34,18 @@ const config = ({
       },
     },
   },
+  graphql: {
+    config: {
+      endpoint: "/graphql",
+      // Sandbox and introspection stay off outside development.
+      landingPage: env("NODE_ENV") !== "production",
+      depthLimit: 7,
+      amountLimit: 100,
+      defaultLimit: 25,
+      maxLimit: 100,
+      apolloServer: { introspection: env("NODE_ENV") !== "production" },
+    },
+  },
   upload: {
     config: {
       security: {

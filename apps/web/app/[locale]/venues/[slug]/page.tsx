@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { draftMode } from "next/headers";
 import { notFound } from "next/navigation";
 
 import { isLocale } from "@/shared/config";
@@ -18,5 +19,6 @@ export default async function Page({
 }: PageProps<"/[locale]/venues/[slug]">) {
   const { locale, slug } = await params;
   if (!isLocale(locale)) notFound();
-  return <VenueDetailPage slug={slug} locale={locale} />;
+  const { isEnabled: draft } = await draftMode();
+  return <VenueDetailPage slug={slug} locale={locale} draft={draft} />;
 }

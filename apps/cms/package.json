@@ -20,9 +20,11 @@
   },
   "dependencies": {
     "@strapi/database": "5.64.0",
+    "@strapi/plugin-graphql": "5.64.0",
     "@strapi/plugin-users-permissions": "5.64.0",
     "@strapi/strapi": "5.64.0",
     "@strapi/utils": "5.64.0",
+    "graphql": "^17.1.0",
     "pg": "8.20.0",
     "react": "^18.0.0",
     "react-dom": "^18.0.0",

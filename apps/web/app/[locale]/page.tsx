@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { draftMode } from "next/headers";
 import { notFound } from "next/navigation";
 
 import { getHomeSeo, HomePage } from "@/views/home";
@@ -19,5 +20,6 @@ export async function generateMetadata({
 export default async function Page({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  return <HomePage locale={locale} />;
+  const { isEnabled: draft } = await draftMode();
+  return <HomePage locale={locale} draft={draft} />;
 }

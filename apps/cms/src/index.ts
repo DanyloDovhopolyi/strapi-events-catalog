@@ -1,20 +1,18 @@
-// import type { Core } from '@strapi/strapi';
+import type { Core } from "@strapi/strapi";
+
+import { ensureLocales } from "./bootstrap/locales";
+import { syncPublicPermissions } from "./bootstrap/permissions";
+import { registerEventValidation } from "./document-middlewares/validate-event";
+import { seedDemoData } from "./seed";
 
 export default {
-  /**
-   * An asynchronous register function that runs before
-   * your application is initialized.
-   *
-   * This gives you an opportunity to extend code.
-   */
-  register(/* { strapi }: { strapi: Core.Strapi } */) {},
+  register({ strapi }: { strapi: Core.Strapi }) {
+    registerEventValidation(strapi);
+  },
 
-  /**
-   * An asynchronous bootstrap function that runs before
-   * your application gets started.
-   *
-   * This gives you an opportunity to set up your data model,
-   * run jobs, or perform some special logic.
-   */
-  bootstrap(/* { strapi }: { strapi: Core.Strapi } */) {},
+  async bootstrap({ strapi }: { strapi: Core.Strapi }) {
+    await ensureLocales(strapi);
+    await syncPublicPermissions(strapi);
+    if (process.env.SEED_DEMO_DATA === "true") await seedDemoData(strapi);
+  },
 };

@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { Geist_Mono, Inter } from "next/font/google";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 
 import { isLocale, LOCALES } from "@/shared/config";
 import { cn } from "@/shared/lib/cn";
 import { t } from "@/shared/lib/i18n";
 import { Header } from "@/widgets/header";
+import { PreviewBanner } from "@/widgets/preview-banner";
 
 import "../globals.css";
 
@@ -56,6 +58,9 @@ export default async function LocaleLayout({
       )}
     >
       <body className="flex min-h-full flex-col">
+        <Suspense>
+          <PreviewBanner locale={locale} />
+        </Suspense>
         <Header locale={locale} />
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
           {children}

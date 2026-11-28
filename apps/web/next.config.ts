@@ -28,6 +28,26 @@ const nextConfig: NextConfig = {
     // Strapi on localhost resolves to a private IP; allow it only in development.
     dangerouslyAllowLocalIP: process.env.NODE_ENV !== "production",
   },
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          {
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=(), geolocation=()",
+          },
+          // Only this site and the Strapi admin (draft preview iframe) may embed pages.
+          {
+            key: "Content-Security-Policy",
+            value: `frame-ancestors 'self' ${strapi.origin}`,
+          },
+        ],
+      },
+    ];
+  },
   async redirects() {
     return [{ source: "/", destination: "/uk", permanent: false }];
   },

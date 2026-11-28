@@ -115,12 +115,13 @@ export async function EventDetailPage({
           </p>
           {typeof address?.lat === "number" &&
           typeof address.lng === "number" ? (
+            // No sandbox: a sandboxed frame gets an opaque origin and OSM rejects its tile requests (403).
+            // The frame is cross-origin, so it cannot reach this page anyway.
+            // oxlint-disable-next-line react/iframe-missing-sandbox
             <iframe
               title={event.venue.name}
               src={osmEmbedUrl(address.lat, address.lng)}
               loading="lazy"
-              sandbox="allow-scripts"
-              referrerPolicy="no-referrer"
               className="h-72 w-full rounded-xl border"
             />
           ) : null}

@@ -1,0 +1,12 @@
+{
+  "collectionName": "components_blocks_heroes",
+  "info": { "displayName": "hero", "icon": "layout" },
+  "options": {},
+  "attributes": {
+    "title": { "type": "string", "required": true },
+    "subtitle": { "type": "string" },
+    "image": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "ctaLabel": { "type": "string" },
+    "ctaUrl": { "type": "string" }
+  }
+}

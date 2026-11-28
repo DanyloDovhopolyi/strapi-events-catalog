@@ -31,7 +31,7 @@ apps/web/
 - The page layer is named `views` so it never collides with Next's `pages/`.
 - Imports go down only: `app → views → widgets → features → entities → shared`. Slices on one layer do not import each other. Import a slice only through its `index.ts`. Steiger (`pnpm lint:fsd`) enforces this in CI.
 - Aliases: `@/*` → `src/*`. Relative paths stay inside one slice (`./`, `../model`); anything further uses an alias.
-- Server-only modules start with `import "server-only"`.
+- Server-only modules start with `import "server-only"`. Server-only code that other slices need lives in its own shared segment with its own `index.ts` (`shared/strapi`, `shared/security`), never as a side entry of a client-safe segment (Steiger forbids public-API sidesteps).
 
 ### Layers inside a slice
 
@@ -48,10 +48,13 @@ ui/     React components: call model, never api
 
 - Server Components by default; `"use client"` only for interactive leaves, as low as possible.
 - Filters live in URL `searchParams`; the server parses them, client controls only update the URL.
-- Data fetched with tags (`events`, `venues`); Strapi calls `/api/revalidate` (secret header) after publish/unpublish/delete, which calls `revalidateTag`.
+- Data is read through `'use cache'` functions tagged with `cacheTag`; Strapi calls `/api/revalidate` (secret header, allow-listed tags) after publish/unpublish/delete, which calls `revalidateTag(tag, "max")`. Details and scaling notes: ADR 0004.
+- Pages that read the CMS without request data call `await connection()` so the build never needs a running CMS.
 - Two Strapi URLs: internal (server, `http://cms:1337` in Docker) and public (browser, media).
 - Draft preview: `draftMode()` + server-only read-only API token. The token never reaches the browser.
 - Check `node_modules/next/dist/docs/` before using caching APIs: they change between versions.
+- Errors: `app/[locale]/error.tsx` (client, `retry()` re-fetches the segment, shows the error digest), `app/global-error.tsx` for failures in the locale layout. 404: `app/[locale]/not-found.tsx`, a more specific `events/[slug]/not-found.tsx`, and `[...rest]` so unknown paths inside a locale get the localized page. `proxy.ts` redirects locale-less paths to the default locale (`dynamicParams` is not available with Cache Components).
+- Client hooks live outside the `@/shared/lib` barrel (`@/shared/lib/use-current-locale`), so server modules that import the barrel never pull in client-only APIs.
 
 ## CMS: layers
 

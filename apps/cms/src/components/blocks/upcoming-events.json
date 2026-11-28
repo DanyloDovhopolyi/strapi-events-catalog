@@ -1,0 +1,9 @@
+{
+  "collectionName": "components_blocks_upcoming_events",
+  "info": { "displayName": "upcoming-events", "icon": "calendar" },
+  "options": {},
+  "attributes": {
+    "title": { "type": "string", "required": true },
+    "limit": { "type": "integer", "min": 1, "max": 24, "default": 6 }
+  }
+}

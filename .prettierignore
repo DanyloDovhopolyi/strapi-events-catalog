@@ -1,0 +1,11 @@
+node_modules
+.next
+dist
+build
+coverage
+.strapi
+.tmp
+pnpm-lock.yaml
+skills-lock.json
+.claude/skills
+apps/cms/public/uploads

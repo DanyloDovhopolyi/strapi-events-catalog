@@ -1,0 +1,86 @@
+name: CI
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      STRAPI_TELEMETRY_DISABLED: "true"
+      APP_KEYS: ci-key-1,ci-key-2
+      API_TOKEN_SALT: ci-salt
+      ADMIN_JWT_SECRET: ci-admin-secret
+      TRANSFER_TOKEN_SALT: ci-transfer
+      JWT_SECRET: ci-jwt
+      ENCRYPTION_KEY: ci-encryption
+      STRAPI_URL: http://localhost:1337
+      NEXT_PUBLIC_STRAPI_URL: http://localhost:1337
+      REVALIDATE_SECRET: ci-revalidate-secret-1234
+      PREVIEW_SECRET: ci-preview-secret-12345
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Lint
+        run: pnpm lint
+      - name: Architecture (FSD)
+        run: pnpm lint:fsd
+      - name: Format
+        run: pnpm format:check
+      - name: Typecheck
+        run: pnpm typecheck
+      - name: Test
+        run: pnpm test
+      - name: Build
+        run: pnpm build
+
+  e2e:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Build and start the stack (db + cms + web, seeded)
+        run: docker compose up -d --build --wait --wait-timeout 300
+
+      - name: API smoke test
+        run: scripts/smoke.sh
+
+      - name: Install Playwright browser
+        run: pnpm --filter web exec playwright install --with-deps chromium
+
+      - name: E2E
+        run: pnpm --filter web test:e2e
+
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: apps/web/playwright-report
+
+      - name: Stack logs
+        if: failure()
+        run: docker compose logs --no-color --tail 200
+
+      - name: Stop the stack
+        if: always()
+        run: docker compose down -v

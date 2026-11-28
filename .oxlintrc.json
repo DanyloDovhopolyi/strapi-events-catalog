@@ -55,6 +55,7 @@
         "react/rules-of-hooks": "error",
         "react/exhaustive-deps": "error",
         "react/jsx-key": "error",
+        "react/react-in-jsx-scope": "off",
         "nextjs/no-img-element": "error",
         "nextjs/no-html-link-for-pages": "error"
       }
@@ -103,6 +104,18 @@
       "files": ["**/*.test.{ts,tsx}", "**/e2e/**"],
       "rules": {
         "typescript/no-non-null-assertion": "off",
+        "no-console": "off"
+      }
+    },
+    {
+      "files": [
+        "apps/cms/config/**",
+        "apps/cms/src/admin/**",
+        "apps/cms/database/**"
+      ],
+      "rules": {
+        "typescript/no-non-null-assertion": "off",
+        "no-unused-vars": "off",
         "no-console": "off"
       }
     }
